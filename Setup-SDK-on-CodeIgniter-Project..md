@@ -143,6 +143,8 @@ class PaymentController extends BaseController
 ```php
 <?php
 
+# file path: app/Controllers/PaymentController.php
+
 namespace App\Controllers;
 
 use App\ThirdParty\Flutterwave\Config; # use if you do not wish to use the .env file.
@@ -321,6 +323,38 @@ class EventHandler implements EventHandlerInterface
 }
 
 ```
+## Add your new routes
+
+After the Home route add the `/pay` and `callback` routes with their respective controllers and methods.
+
+```php
+
+# file path: app/Config/Routes.php
+
+/*
+ * --------------------------------------------------------------------
+ * Route Definitions
+ * --------------------------------------------------------------------
+ */
+// We get a performance increase by specifying the default
+// route since we don't have to scan directories.
+$routes->get('/', 'Home::index');
++ $routes->get('/pay', 'PaymentController::index');
++ $routes->get('/callback', 'PaymentController::callback');
+
+```
+
+## Run the application and test.
+
+Run the application with this command.
+
+```bash
+php spark serve
+```
+
+Go to `https://{base_url}/pay` and the modal should load automatically.
+
+Use test cards [here](https://developer.flutterwave.com/docs/integration-guides/testing-helpers#cards) to test.
 
 
 
