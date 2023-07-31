@@ -61,5 +61,32 @@ $payload->set("country","NG");
 
 $service = new PayoutSubaccount();
 $request = $service->update($account_reference, $payload);
+print_r($request);
 ```
+
+### Fetch Available Balance
+Fetch the available balance on a Payout SubAccount on Flutterwave.
+
+```php
+<?php
+use Flutterwave\Service\PayoutSubaccount;
+use Flutterwave\Util\Currency;
+
+$service = new PayoutSubaccount();
+$request = $service->fetchAvailableBalance($account_reference, Currency::USD);
+```
+
+### Fetch Static Virtual Accounts
+Generate static account details (virtual accounts) for wallet funding.
+
+```php
+<?php
+use Flutterwave\Service\PayoutSubaccount;
+
+$service = new PayoutSubaccount();
+$request = $service->fetchStaticVirtualAccounts($account_reference, Currency::USD);
+```
+
+
+
 
