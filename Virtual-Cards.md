@@ -120,7 +120,7 @@ print_r($request);
 
 ```
 
-### Terminate A Virtual Card.
+### Get A Virtual Card's Transactions.
 
 ```php
 <?php
