@@ -127,7 +127,7 @@ print_r($request);
 use Flutterwave\Service\VirtualCard;
 
 $service = new VirtualCard();
-$request = $service->terminate($id);
+$request = $service->getTransactions($id);
 print_r($request);
 
 ```
