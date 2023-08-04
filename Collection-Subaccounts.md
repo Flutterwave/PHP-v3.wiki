@@ -24,3 +24,51 @@ $request = $service->create($payload);
 
 ```
 
+### Fetch all SubAccounts
+List all collection SubAccounts on Flutterwave.
+
+```php
+<?php
+use Flutterwave\Service\CollectionSubaccount;
+
+$service = new CollectionSubaccount();
+$request = $service->list();
+print_r($request);
+
+```
+
+### Fetch a SubAccount.
+Fetch a collection SubAccount on Flutterwave.
+
+```php
+use Flutterwave\Service\CollectionSubaccount;
+
+$service = new CollectionSubaccount();
+$request = $service->get($id);
+```
+
+### Update a SubAccount.
+Update a collection SubAccount on Flutterwave.
+
+```php
+use Flutterwave\Service\CollectionSubaccount;
+use Flutterwave\Payload;
+
+$payload = new Payload();
+$payload->set("split_value", "0.2");
+$service = new CollectionSubaccount();
+$request = $service->update($id, $payload);
+print_r($request);
+```
+
+### Delete a SubAccount.
+Delete a collection SubAccount on Flutterwave.
+
+```php
+use Flutterwave\Service\CollectionSubaccount;
+
+$service = new CollectionSubaccount();
+$request = $service->delete($id);
+print_r($request);
+```
+
