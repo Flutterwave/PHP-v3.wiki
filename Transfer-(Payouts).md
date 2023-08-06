@@ -34,3 +34,10 @@ $data = [
  print_r($response);
 ```
 
+### Retry a Transfer
+how to retry a previously failed transfer.
+
+```php
+
+```
+
