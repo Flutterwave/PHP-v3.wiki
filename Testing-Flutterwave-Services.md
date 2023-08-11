@@ -1,4 +1,4 @@
-### Testing
+### Overview
 
 When integrating a payment gateway, you'll need to test your implementation before going live.
 
