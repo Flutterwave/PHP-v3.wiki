@@ -59,6 +59,7 @@ This funds a specific virtual card.
 ```php
 <?php
 use Flutterwave\Service\VirtualCard;
+use Flutterwave\Util\Currency;
 
 $data = [
       "amount"=>"3500",
