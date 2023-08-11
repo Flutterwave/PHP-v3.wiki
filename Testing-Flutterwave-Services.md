@@ -4,7 +4,6 @@ When integrating a payment gateway, you'll need to test your implementation befo
 
 We've got test card and bank account details for you to use when testing. The cards cover a variety of use cases and allow you to simulate both successful and failed transactions with different causes.
 
-
 ### OTPs
 Any OTP passed in test transactions will pass validation. However, you can use these special OTPs to mock specific error scenarios:
 1. WRONG OTP: 5548
@@ -34,6 +33,19 @@ Mock failed transactions for your integration tests using any of the following n
 | -------------| ----------------------------| --------------------------- | 
 | 233121212121 | 200 (Failed Authentication) | Mocked a Failed Transaction |
 | 233010101011 | 400 (Failed Transaction)    | Mocked a Failed Transaction |
+
+
+### Cards
+Card details to use to make a mock payment.
+
+* **Successful payments :**
+Use these cards if you want the payment to succeed.
+
+| Type                          | Card Number      | CVV | PIN  | Expiry |  OTP  |
+| ----------------------------- | ---------------- | --- | ---- | ------ | ----  |
+| MasterCard PIN authentication | 5531886652142950 | 564 | 3310 | 09/32  | 12345 |
+| Mastercard PIN authentication2| 5399838383838381 | 470 | 3310 | 10/31  | 12345 |
+| MasterCard 3DS authentication | 5438898014560229 | 564 | 3310 | 10/31  | 12345 |
 
 
 
