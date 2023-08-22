@@ -79,6 +79,7 @@ $payload = json_decode('{
 
 $service = new Bill($config);
 $request = $service->createBulkPayment($payload);
+print_r($request);
 
 ```
 
@@ -88,6 +89,21 @@ This shows you how to get the status of a bill purchase.
 
 ```php
 use Flutterwave\Service\Bill;
+
+$reference  = "9300049404444"; // bill reference.
 $service = new Bill($config);
-$request = $service->createBulkPayment($payload);
+$request = $service->getBillStatus($reference);
+print_r($request);
+```
+
+### List bill payments
+
+This shows you how to retrieve a history of all purchased bill services including commission earned.
+
+```php
+use Flutterwave\Service\Bill;
+
+$service = new Bill($config);
+$request = $service->getBillPayments();
+print_r($request);
 ```
