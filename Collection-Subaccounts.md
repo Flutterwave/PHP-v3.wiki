@@ -23,6 +23,21 @@ $service = new CollectionSubaccount();
 $request = $service->create($payload);
 
 ```
+#### Successful Response
+
+```php
+[
+  "id" => 2181,
+  "account_number" => "0690000037",
+  "account_bank" => "044",
+  "full_name" => "Eternal Blue",
+  "created_at" => "2020-05-31T00:40:15.000Z",
+  "split_type" => "percentage",
+  "split_value" => 0.5,
+  "subaccount_id" => "RS_235E8F4E92A4048B57EA29B0E1B8F78B",
+  "bank_name" => "ACCESS BANK NIGERIA"
+]
+```
 
 ### Fetch all SubAccounts
 List all collection SubAccounts on Flutterwave.
@@ -34,8 +49,68 @@ use Flutterwave\Service\CollectionSubaccount;
 $service = new CollectionSubaccount();
 $request = $service->list();
 print_r($request);
+```
+#### Responses
+<details>
+<summary>Success</summary>
+
+```json
+{
+  "data": [
+    ...
+    {
+      "id": 2164,
+      "account_number": "0690000043",
+      "account_bank": "044",
+      "business_name": "JK Services",
+      "full_name": "Roberta Weber",
+      "created_at": "2020-01-17T16:25:36.000Z",
+      "meta": [
+        {}
+      ],
+      "account_id": 88496,
+      "split_ratio": 1,
+      "split_type": "flat",
+      "split_value": 0,
+      "subaccount_id": "RS_A560B61FF493A3720913B0487030D2A5",
+      "bank_name": "ACCESS BANK NIGERIA",
+      "country": "NG"
+    },
+    {
+      "id": 1962,
+      "account_number": "0690000042",
+      "account_bank": "044",
+      "business_name": "Sam Son",
+      "full_name": "Forrest Terry",
+      "created_at": "2019-12-09T13:27:04.000Z",
+      "meta": [
+        {
+          "swift_code": ""
+        }
+      ],
+      "account_id": 84353,
+      "split_ratio": 1,
+      "split_type": "percentage",
+      "split_value": 0.02,
+      "subaccount_id": "RS_008F29575D91B6E80BB31F5B374CBF4E",
+      "bank_name": "ACCESS BANK NIGERIA",
+      "country": "NG"
+    },
+    ...
+  ]
+}
+```
+
+</details>
+
+<details>
+<summary>Failed</summary>
+
+```json
+{}
 
 ```
+</details>
 
 ### Fetch a SubAccount.
 Fetch a collection SubAccount on Flutterwave.
