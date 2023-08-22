@@ -127,8 +127,32 @@ $result = $ussdpayment->initiate($payload);
 
 ```
 
+### Apple Pay
 
-### GooglePay
+Apple Pay offers a great experience for customers with iOS devices. With this payment method, you can integrate directly to the Apple checkout on your website (or store).
+
+```php
+$data = [
+   "amount" => 2000,
+   "currency" => Currency::NGN,
+   "tx_ref" => uniqid().time(),
+   "redirectUrl" => "https://example.com"
+];
+
+$applepayment = \Flutterwave\Flutterwave::create("apple");
+$customerObj = $applepayment->customer->create([
+   "full_name" => "Olaobaju Jesulayomi Abraham",
+   "email" => "vicomma@gmail.com",
+   "phone" => "+2349060085861"
+]);
+
+$data['customer'] = $customerObj;
+$payload  = $applepayment->payload->create($data);
+$result = $applepayment->initiate($payload);
+print_r($result);
+```
+
+### Google Pay
 
 With Google Pay, Customers can make payments with cards linked to their Google accounts. They can choose from these linked cards to make one-touch payments on the modal. This payment experience elevates UX in your application.
 
@@ -153,7 +177,7 @@ $result = $googlepayment->initiate($payload);
 print_r($result);
 ```
 
-### FawryPay
+### Fawry Pay
 
 Fawry payments are agency-based payments that are initiated by users online to be completed offline. With this payment method, customers can make seamless payments over the counter to a wide range of connected agent networks.
 
