@@ -67,5 +67,34 @@ $result = $btpayment->initiate($payload);
 print_r($result);
 ```
 
+### FawryPay
+
+Fawry payments are agency-based payments that are initiated by users online to be completed offline. With this payment method, customers can make seamless payments over the counter to a wide range of connected agent networks.
+
+```php
+use Flutterwave\Util\Currency;
+
+$data = [
+    "amount" => 2000,
+    "currency" => Currency::EGP,
+    "tx_ref" => uniqid().time(),
+    "redirectUrl" => "https://example.com"
+];
+
+$payment = \Flutterwave\Flutterwave::create("fawry");
+$customerObj = $payment->customer->create([
+    "full_name" => "Olaobaju Jesulayomi Abraham",
+    "email" => "vicomma@gmail.com",
+    "phone" => "+2349060085861"
+]);
+
+$data['customer'] = $customerObj;
+$payload  = $payment->payload->create($data);
+$result = $payment->initiate($payload);
+
+```
+
+
+
 
 
