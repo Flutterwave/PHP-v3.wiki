@@ -1,0 +1,45 @@
+### Overview
+
+This section describes how you can create and manage your respective payment plans.
+
+### Create a Payment Plan.
+This section describes how to create a payment plan with Flutterwave.
+
+```php
+use Flutterwave\Payload;
+use Flutterwave\Service\PaymentPlan;
+
+$payload = new Payload();
+$payload->set("amount", "2000");
+$payload->set("name", "Hulu Extra");
+$payload->set("interval", "monthly");
+$payload->set("duration", "1");
+
+$service = new PaymentPlan();
+$request = $service->create($payload);
+print_r($request);
+```
+
+### Get a Payment Plan.
+
+This section describes how to fetch all payment plans on your account.
+
+```php
+use Flutterwave\Service\PaymentPlan;
+
+$id = "3806";
+$service = new PaymentPlan();
+$request = $this->service->get($id);
+print_r($request);
+```
+### Get Payment Plans.
+
+This section describes how to fetch all payment plans on your account.
+
+```php
+use Flutterwave\Service\PaymentPlan;
+
+$service = new PaymentPlan();
+$request = $this->service->list();
+print_r($request);
+```
