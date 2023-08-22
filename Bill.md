@@ -81,3 +81,13 @@ $service = new Bill($config);
 $request = $service->createBulkPayment($payload);
 
 ```
+
+### Get Status of a Bill Payment
+
+This shows you how to get the status of a bill purchase.
+
+```php
+use Flutterwave\Service\Bill;
+$service = new Bill($config);
+$request = $service->createBulkPayment($payload);
+```
