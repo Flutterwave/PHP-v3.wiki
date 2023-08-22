@@ -43,6 +43,13 @@ $result = $cardpayment->initiate($payload);
 print_r($result);
 ```
 
+
+### Mobile Money
+
+#### Momo Ghana
+#### Momo Uganda
+#### Momo Tanzania
+
 ### Mpesa
 
 If you're collecting money in KES, your customers can pay with M-Pesa.
