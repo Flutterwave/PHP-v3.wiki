@@ -29,7 +29,7 @@ use Flutterwave\Service\PaymentPlan;
 
 $id = "3806";
 $service = new PaymentPlan();
-$request = $this->service->get($id);
+$request = $service->get($id);
 print_r($request);
 ```
 ### Get Payment Plans.
@@ -40,6 +40,35 @@ This section describes how to fetch all payment plans on your account.
 use Flutterwave\Service\PaymentPlan;
 
 $service = new PaymentPlan();
-$request = $this->service->list();
+$request = $service->list();
+print_r($request);
+```
+
+### Update a Payment Plan.
+
+This help the you update an existing payment plan.
+
+```php
+use Flutterwave\Service\PaymentPlan;
+
+$payload = new Payload();
+$payload->set("amount","600");
+$payload->set("status", "active");
+
+$service = new PaymentPlan();
+$request = $service->update($id, $payload);
+print_r($request);
+```
+
+### Cancel a Plan.
+
+This help the to cancel an existing payment plan.
+
+```php
+
+$id = "3807";
+
+$service = new PaymentPlan();
+$request = $service->cancel($id);
 print_r($request);
 ```
