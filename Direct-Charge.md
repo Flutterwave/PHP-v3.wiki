@@ -127,6 +127,32 @@ $result = $ussdpayment->initiate($payload);
 
 ```
 
+
+### GooglePay
+
+With Google Pay, Customers can make payments with cards linked to their Google accounts. They can choose from these linked cards to make one-touch payments on the modal. This payment experience elevates UX in your application.
+
+```php
+$data = [
+   "amount" => 2000,
+   "currency" => Currency::NGN,
+   "tx_ref" => uniqid().time(),
+   "redirectUrl" => "https://example.com"
+];
+
+$googlepayment = \Flutterwave\Flutterwave::create("google");
+$customerObj = $googlepayment->customer->create([
+   "full_name" => "Olaobaju Jesulayomi Abraham",
+   "email" => "vicomma@gmail.com",
+   "phone" => "+2349060085861"
+]);
+
+$data['customer'] = $customerObj;
+$payload  = $googlepayment->payload->create($data);
+$result = $googlepayment->initiate($payload);
+print_r($result);
+```
+
 ### FawryPay
 
 Fawry payments are agency-based payments that are initiated by users online to be completed offline. With this payment method, customers can make seamless payments over the counter to a wide range of connected agent networks.
