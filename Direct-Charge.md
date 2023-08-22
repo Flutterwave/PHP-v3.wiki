@@ -56,7 +56,7 @@ use Flutterwave\Util\Currency;
 
 $data = [
     "amount" => 2000,
-    "currency" => Currency::NGN,
+    "currency" => Currency::KES,
     "tx_ref" => uniqid().time(),
     "redirectUrl" => "https://google.com"
 ];
