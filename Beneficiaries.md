@@ -36,7 +36,21 @@ This section describes how to get all details for a particular beneficiary.
 ```php
 use Flutterwave\Service\Beneficiaries;
 
+$id = "2923";
 $service = new Beneficiaries();
-$request = $service->get();
+$request = $service->get($id);
+print_r($request);
+```
+
+### Delete a Transfer Beneficiary.
+
+This section how to remove a beneficiary from your beneficiary list.
+
+```php
+use Flutterwave\Service\Beneficiaries;
+
+$id = "2923";
+$service = new Beneficiaries();
+$request = $service->delete($id);
 print_r($request);
 ```
