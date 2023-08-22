@@ -67,6 +67,36 @@ $result = $btpayment->initiate($payload);
 print_r($result);
 ```
 
+### USSD
+
+Direct USSD charge allows you to collect payments via USSD. With USSD charge, you call our API to create a charge, then your customer completes the payment by dialling their bank's USSD code on their mobile phone. Once the payment is completed, we'll notify you via webhook.
+
+```php
+use Flutterwave\Util\Currency;
+
+$data = [
+    "amount" => 2000,
+    "currency" => Currency::NGN,
+    "tx_ref" => uniqid().time(),
+    "redirectUrl" => null,
+    "additionalData" => [
+        "account_bank" => "044",
+        "account_number" => "000000000000"
+    ]
+];
+
+$ussdpayment = \Flutterwave\Flutterwave::create("ussd");
+$customerObj = $ussdpayment->customer->create([
+    "full_name" => "Olaobaju Jesulayomi Abraham",
+    "email" => "vicomma@gmail.com",
+    "phone" => "+2349067985861"
+]);
+$data['customer'] = $customerObj;
+$payload  = $ussdpayment->payload->create($data);
+$result = $ussdpayment->initiate($payload);
+
+```
+
 ### FawryPay
 
 Fawry payments are agency-based payments that are initiated by users online to be completed offline. With this payment method, customers can make seamless payments over the counter to a wide range of connected agent networks.
