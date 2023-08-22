@@ -1,1 +1,5 @@
-Welcome to the PHP-v3 wiki!
+<p align="center">
+    <img title="Flutterwave" height="200" src="https://flutterwave.com/images/logo/full.svg" width="50%"/>
+</p>
+
+
