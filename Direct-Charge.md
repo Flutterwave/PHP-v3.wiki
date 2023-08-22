@@ -43,6 +43,36 @@ $result = $cardpayment->initiate($payload);
 print_r($result);
 ```
 
+### Mpesa
+
+If you're collecting money in KES, your customers can pay with M-Pesa.
+
+#### Process
+1. Create a charge, passing in the customer's mobile number.
+2. Customer completes the payment by authorising it from their M-Pesa app.
+
+```php
+use Flutterwave\Util\Currency;
+
+$data = [
+    "amount" => 2000,
+    "currency" => Currency::NGN,
+    "tx_ref" => uniqid().time(),
+    "redirectUrl" => "https://google.com"
+];
+
+$mpesapayment = \Flutterwave\Flutterwave::create("mpesa");
+$customerObj = $mpesapayment->customer->create([
+    "full_name" => "Olaobaju Jesulayomi Abraham",
+    "email" => "vicomma@gmail.com",
+    "phone" => "+2349067985861"
+]);
+$data['customer'] = $customerObj;
+$payload  = $mpesapayment->payload->create($data);
+$result = $mpesapayment->initiate($payload);
+print_r($result);
+```
+
 ### Bank Transfers
 Direct charge via bank transfer allows you to generate account details (account number and bank) on demand to receive payments from customers via bank transfer.
 
