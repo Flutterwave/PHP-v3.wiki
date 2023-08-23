@@ -46,7 +46,43 @@ $payload  = $cardpayment->payload->create($data);
 $result = $cardpayment->initiate($payload);
 print_r($result);
 ```
+### Account
 
+Direct account charge allows you to collect payments directly from your customers' bank accounts.
+
+There are three "flavours" of direct bank account charge, depending on the bank account's currency/country:
+
+1. Direct debit (for Nigerian accounts): The customer authorizes the payment with their bank, and the money is debited from their account.
+2. UK (GBP) accounts: The customer logs in to their bank's Internet/mobile banking and makes a transfer to a generated bank account.
+
+```php
+use Flutterwave\Util\Currency;
+
+$data = [
+    "amount" => 2000,
+    "currency" => Currency::NGN, // or EUR or GBP for EU Collection.
+    "tx_ref" => uniqid().time(),
+    "additionalData" => [
+        "account_details" => [
+            "account_bank" => "044",
+            "account_number" => "0690000034",
+            "country" => "NG"
+        ]
+    ],
+];
+
+$accountpayment = \Flutterwave\Flutterwave::create("account");
+$customerObj = $accountpayment->customer->create([
+    "full_name" => "Olaobaju Jesulayomi Abraham",
+    "email" => "vicomma@gmail.com",
+    "phone" => "+2349067985861"
+]);
+
+$data['customer'] = $customerObj;
+$payload  = $accountpayment->payload->create($data);
+$result = $accountpayment->initiate($payload);
+
+```
 
 ### Mobile Money
 
