@@ -84,7 +84,7 @@ $result = $accountpayment->initiate($payload);
 
 ```
 
-### ACH charge
+### ACH
 ACH payment (for USD and ZAR accounts)
 
 ```php
