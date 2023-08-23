@@ -84,6 +84,32 @@ $result = $accountpayment->initiate($payload);
 
 ```
 
+### ACH charge
+ACH payment (for USD and ZAR accounts)
+
+```php
+use Flutterwave\Util\Currency;
+
+$data = [
+    "amount" => 2000,
+    "currency" => Currency::ZAR,
+    "tx_ref" => uniqid().time(),
+    "redirectUrl" => "https://google.com"
+];
+
+$achpayment = \Flutterwave\Flutterwave::create("ach");
+$customerObj = $achpayment->customer->create([
+    "full_name" => "Olaobaju Jesulayomi Abraham",
+    "email" => "vicomma@gmail.com",
+    "phone" => "+2349067985861"
+]);
+
+$data['customer'] = $customerObj;
+$payload  = $achpayment->payload->create($data);
+
+$result = $achpayment->initiate($payload);
+```
+
 ### Mobile Money
 
 #### Momo Ghana
