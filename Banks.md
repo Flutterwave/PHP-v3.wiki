@@ -1,3 +1,7 @@
+<p align="center">
+    <img title="Flutterwave" height="200" src="https://flutterwave.com/images/logo/full.svg" width="50%"/>
+</p>
+
 ### Overview
 
 This resource describes how to get bank details for all Banks in the specified Country.
