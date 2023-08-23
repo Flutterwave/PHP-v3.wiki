@@ -39,6 +39,16 @@ $response = $service->createBulk(($payload);
 print_r($response);
 ```
 
+### Get bulk virtual account details.
+Get bulk virtual accounts using the batch ID. This is the batch ID returned in the bulk virtual account numbers creation.
+```php
+$batch_id= 'RND_2641579516055928';
+$service = new VirtualAccount();
+$response = $service->getBulk($batch_id);
+print_r($response);
+```
+
+
 ### Get a virtual account number.
 
 ```php
@@ -47,5 +57,33 @@ use Flutterwave\Service\VirtualAccount;
 $order_ref = 'RND_2641579516055928';
 $service = new VirtualAccount();
 $response = $service->get($order_ref);
+print_r($response);
+```
+
+### Update BVN
+update the BVN of previously created virtual accounts.
+
+```php
+use Flutterwave\Service\VirtualAccount;
+
+$payload = [
+  "order_ref" => "RND_2641579516055928",
+  "bvn" => "1234567890"
+];
+
+$service = new VirtualAccount();
+$response = $service->update($payload);
+print_r($response);
+```
+
+### Delete a Virtual account.
+Permanently delete a virtual card.
+
+```php
+use Flutterwave\Service\VirtualAccount;
+
+$order_ref = 'RND_2641579516055928';
+$service = new VirtualAccount();
+$response = $service->delete($order_ref);
 print_r($response);
 ```
