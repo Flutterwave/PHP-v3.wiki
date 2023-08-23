@@ -46,6 +46,36 @@ $payload  = $cardpayment->payload->create($data);
 $result = $cardpayment->initiate($payload);
 print_r($result);
 ```
+
+### Tokenized
+Once the charge and validation process is complete for the first charge on the card, you can make use of the token for subsequent charges. Your second charge should look like the snippet below.
+
+```php
+use Flutterwave\Util\Currency;
+
+$data = [
+    "amount" => 2000,
+    "currency" => Currency::NGN,
+    "tx_ref" => uniqid().time(),
+    "redirectUrl" => null,
+    "additionalData" => [
+        "token" => "flw-t0-fe20067f9d8d3ce3d06f93ea2d2fea28-m03k"
+    ]
+];
+
+$data['redirectUrl'] = "http://{$_SERVER['HTTP_HOST']}/examples/endpoint/verify.php?tx_ref={$data['tx_ref']}";
+
+$customerObj = $tokenpayment->customer->create([
+    "full_name" => "Olaobaju Jesulayomi Abraham",
+    "email" => "ola3785yfhf@gmail.com",
+    "phone" => "+2349062947561"
+]);
+$data['customer'] = $customerObj;
+$tokenpayment = \Flutterwave\Flutterwave::create("tokenize");
+$payload  = $tokenpayment->payload->create($data);
+$result = $tokenpayment->initiate($payload);
+```
+
 ### Account
 
 Direct account charge allows you to collect payments directly from your customers' bank accounts.
