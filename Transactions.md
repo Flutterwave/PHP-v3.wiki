@@ -17,7 +17,7 @@ use Flutterwave\Transactions;
 
 $transactions = new Transactions();
 
-$verifyTransaction = $transactions->verifyTransaction('12345');
+$verifyTransaction = $transactions->verifyTransaction('12345'); // pass the id of the transaction.
 
 print_r($verifyTransaction);
 
