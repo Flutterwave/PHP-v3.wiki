@@ -7,7 +7,13 @@
 
 
 ### Legacy SDK (1.0)
+Install the legacy version of the php package.
 ```php
+composer require flutterwavedev/flutterwave-v3:1.0
+```
+### Verify a transaction.
+```php
+
 <?php
 
 // Install with: composer require flutterwavedev/flutterwave-v3:1.0
