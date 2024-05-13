@@ -17,7 +17,7 @@ composer require flutterwavedev/flutterwave-v3:1.0
 <?php
 
 // Install with: composer require flutterwavedev/flutterwave-v3:1.0
-require __DIR__."/../vendor/flutterwavedev/flutterwave-v3/library/Transactions.php";
+require __DIR__."/vendor/flutterwavedev/flutterwave-v3/library/Transactions.php";
 
 use Flutterwave\Transactions;
 
