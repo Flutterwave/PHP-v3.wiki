@@ -159,7 +159,7 @@ $momopayment = \Flutterwave\Flutterwave::create("momo");
 $customerObj = $momopayment->customer->create([
     "full_name" => "John Snow Targ",
     "email" => "john@castleblack.com",
-    "phone" => "+2349060085861"
+    "phone" => "+2259060085861"
 ]);
 $data['customer'] = $customerObj;
 $payload  = $momopayment->payload->create($data);
@@ -184,7 +184,7 @@ $momopayment = \Flutterwave\Flutterwave::create("momo");
 $customerObj = $momopayment->customer->create([
     "full_name" => "Jean Grey",
     "email" => "jean@xmen.com",
-    "phone" => "+23490670800000"
+    "phone" => "+23390670800000"
 ]);
 $data['customer'] = $customerObj;
 $payload  = $momopayment->payload->create($data);
@@ -208,7 +208,7 @@ $momopayment = \Flutterwave\Flutterwave::create("momo");
 $customerObj = $momopayment->customer->create([
     "full_name" => "Logan Wolverine",
     "email" => "logan@xmen.com",
-    "phone" => "+2349060000800"
+    "phone" => "+2569060000800"
 ]);
 $data['customer'] = $customerObj;
 $payload  = $momopayment->payload->create($data);
@@ -230,9 +230,9 @@ $data = [
 
 $momopayment = \Flutterwave\Flutterwave::create("momo");
 $customerObj = $momopayment->customer->create([
-    "full_name" => "Olaobaju Jesulayomi Abraham",
-    "email" => "vicomma@gmail.com",
-    "phone" => "+2349000085861"
+    "full_name" => "Magnus Rogue",
+    "email" => "rogue@xmen.com",
+    "phone" => "+2559000085861"
 ]);
 $data['customer'] = $customerObj;
 $payload  = $momopayment->payload->create($data);
