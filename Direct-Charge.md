@@ -191,6 +191,7 @@ $payload  = $momopayment->payload->create($data);
 $result = $momopayment->initiate($payload);
 ```
 #### Momo Uganda
+```php
 use Flutterwave\Util\Currency;
 
 $data = [
@@ -212,6 +213,7 @@ $customerObj = $momopayment->customer->create([
 $data['customer'] = $customerObj;
 $payload  = $momopayment->payload->create($data);
 $result = $momopayment->initiate($payload);
+```
 #### Momo Tanzania
 ```php
 use Flutterwave\Util\Currency;
