@@ -103,8 +103,8 @@ $data = [
 
 $accountpayment = \Flutterwave\Flutterwave::create("account");
 $customerObj = $accountpayment->customer->create([
-    "full_name" => "Olaobaju Jesulayomi Abraham",
-    "email" => "vicomma@gmail.com",
+    "full_name" => "Guy Herman Lerman",
+    "email" => "meh@emoji.com",
     "phone" => "+2349067985861"
 ]);
 
@@ -129,8 +129,8 @@ $data = [
 
 $achpayment = \Flutterwave\Flutterwave::create("ach");
 $customerObj = $achpayment->customer->create([
-    "full_name" => "Olaobaju Jesulayomi Abraham",
-    "email" => "vicomma@gmail.com",
+    "full_name" => "Bourne Jason Abraham",
+    "email" => "tigo@castleblack.com",
     "phone" => "+2349067985861"
 ]);
 
@@ -142,9 +142,100 @@ $result = $achpayment->initiate($payload);
 
 ### Mobile Money
 
+```php
+use Flutterwave\Util\Currency;
+
+$data = [
+    "amount" => 2000,
+    "currency" => Currency::XOF,
+    "tx_ref" => uniqid().time(),
+    "redirectUrl" => null,
+    "additionalData" => [
+        "network" => "MTN",
+    ]
+];
+
+$momopayment = \Flutterwave\Flutterwave::create("momo");
+$customerObj = $momopayment->customer->create([
+    "full_name" => "John Snow Targ",
+    "email" => "john@castleblack.com",
+    "phone" => "+2349060085861"
+]);
+$data['customer'] = $customerObj;
+$payload  = $momopayment->payload->create($data);
+$result = $momopayment->initiate($payload);
+```
+
 #### Momo Ghana
+```php
+use Flutterwave\Util\Currency;
+
+$data = [
+    "amount" => 2000,
+    "currency" => Currency::GHS,
+    "tx_ref" => uniqid().time(),
+    "redirectUrl" => null,
+    "additionalData" => [
+        "network" => "MTN",
+    ]
+];
+
+$momopayment = \Flutterwave\Flutterwave::create("momo");
+$customerObj = $momopayment->customer->create([
+    "full_name" => "Jean Grey",
+    "email" => "jean@xmen.com",
+    "phone" => "+23490670800000"
+]);
+$data['customer'] = $customerObj;
+$payload  = $momopayment->payload->create($data);
+$result = $momopayment->initiate($payload);
+```
 #### Momo Uganda
+use Flutterwave\Util\Currency;
+
+$data = [
+    "amount" => 2000,
+    "currency" => Currency::UGX,
+    "tx_ref" => uniqid().time(),
+    "redirectUrl" => null,
+    "additionalData" => [
+        "network" => "AIRTEL",
+    ]
+];
+
+$momopayment = \Flutterwave\Flutterwave::create("momo");
+$customerObj = $momopayment->customer->create([
+    "full_name" => "Logan Wolverine",
+    "email" => "logan@xmen.com",
+    "phone" => "+2349060000800"
+]);
+$data['customer'] = $customerObj;
+$payload  = $momopayment->payload->create($data);
+$result = $momopayment->initiate($payload);
 #### Momo Tanzania
+```php
+use Flutterwave\Util\Currency;
+
+$data = [
+    "amount" => 2000,
+    "currency" => Currency::TZS,
+    "tx_ref" => uniqid().time(),
+    "redirectUrl" => null,
+    "additionalData" => [
+        "network" => "AIRTEL",
+    ]
+];
+
+$momopayment = \Flutterwave\Flutterwave::create("momo");
+$customerObj = $momopayment->customer->create([
+    "full_name" => "Olaobaju Jesulayomi Abraham",
+    "email" => "vicomma@gmail.com",
+    "phone" => "+2349000085861"
+]);
+$data['customer'] = $customerObj;
+$payload  = $momopayment->payload->create($data);
+$result = $momopayment->initiate($payload);
+```
 
 ### Mpesa
 
