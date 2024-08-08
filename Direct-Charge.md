@@ -5,6 +5,14 @@
 ### Overview 
 The charge APIs help you to collect payments using different payment methods.
 
+Before using any of the function, make sure you call the bootstrap function.
+
+```php
+use Flutterwave\Flutterwave;
+
+Flutterwave::bootstrap().
+```
+
 ### Card
 
 Direct card charge allows you to charge both local cards (issued in your country of operation) and international cards. This is useful if your customers are predominantly credit/debit card users, and you'd prefer for them to manage payments via your app.
