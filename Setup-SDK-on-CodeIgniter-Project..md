@@ -354,7 +354,7 @@ php spark serve
 
 Go to `https://{base_url}/pay` and the modal should load automatically.
 
-Use test cards [here](https://developer.flutterwave.com/docs/integration-guides/testing-helpers#cards) to test.
+Use test cards [here](https://developer.flutterwave.com/v3.0.0/docs/testing#cards) to test.
 
 
 
